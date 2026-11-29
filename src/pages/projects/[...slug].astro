@@ -1,6 +1,7 @@
 ---
 import BaseLayout from "@layouts/BaseLayout.astro";
 import BackLink from "@components/ui/BackLink.astro";
+import AsciiFooter from "@components/ui/AsciiFooter.astro";
 import { Image } from "astro:assets";
 import { getCollection } from "astro:content";
 import ArticleContent from "@components/ui/ArticleContent.astro";
@@ -34,4 +35,5 @@ const status = entry.data.status.charAt(0).toUpperCase() + entry.data.status.sli
       <Content />
     </ArticleContent>
   </main>
+  <AsciiFooter />
 </BaseLayout>
