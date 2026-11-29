@@ -23,8 +23,8 @@ const isoDate = entry.data.date.toISOString().slice(0, 10);
 
     <header class="mb-10">
       <h1 class="mb-4 text-3xl font-bold leading-tight tracking-[-0.02em] text-ink md:text-4xl">{entry.data.title}</h1>
-      <p class="mb-4 text-base leading-7 text-muted">{entry.data.description}</p>
-      <div class="flex items-center gap-4 text-sm text-[#777f77]">
+      <p class="mb-6 text-base leading-7 text-muted">{entry.data.description}</p>
+      <div class="flex items-center gap-4 border-y border-white/[0.12] py-4 text-sm text-[#777f77]">
         <time datetime={isoDate}>{isoDate}</time>
         <span>•</span>
         <span>{entry.data.readCount}</span>
