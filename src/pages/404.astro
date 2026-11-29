@@ -6,7 +6,16 @@ import BackLink from "@components/ui/BackLink.astro";
 <BaseLayout title="404: Not Found">
   <main class="reading-shell flex min-h-[65vh] flex-col justify-center py-20">
     <BackLink />
-    <ascii-art piece="empty-access-denied" look="dots" class="mb-8 block w-max max-w-full"></ascii-art>
+    <div
+      aria-hidden="true"
+      class="mb-8 h-[14em] w-[22ch] overflow-hidden text-[14px] font-[Menlo,Consolas,'DejaVu_Sans_Mono','Liberation_Mono',monospace]"
+    >
+      <ascii-art
+        piece="empty-access-denied"
+        look="dots"
+        size="14"
+        class="-ml-[17ch] -mt-[1em] block w-max max-w-none"></ascii-art>
+    </div>
     <p class="page-kicker mb-5">404 · Not found</p>
     <h1 class="m-0 font-display text-6xl font-normal leading-none text-ink md:text-8xl">Wrong turn.</h1>
     <p class="mb-0 mt-6 max-w-md text-sm leading-6 text-muted">The page may have moved, been deleted, or never existed.</p>
