@@ -16,7 +16,7 @@ let { title, description, banner, isBlog } = Astro.props;
 title = title || "Bagus Merta";
 description =
   description ||
-  "Explore the portfolio and blog of Bagus Merta, featuring a collection of my projects and curated reading bookmarks";
+  "Projects, writing, and reading bookmarks from Bagus Merta.";
 banner = banner || "meta/opengraph.jpg";
 
 const resolvedImageWithDomain = new URL(banner, Astro.site).toString();

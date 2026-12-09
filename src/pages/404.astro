@@ -1,9 +1,10 @@
 ---
 import BaseLayout from "@layouts/BaseLayout.astro";
 import BackLink from "@components/ui/BackLink.astro";
+import { getTitle } from "utils/title";
 ---
 
-<BaseLayout title="404: Not Found">
+<BaseLayout title={getTitle("Not found")}>
   <main class="reading-shell flex min-h-[65vh] flex-col justify-center py-20">
     <BackLink />
     <div

@@ -2,12 +2,11 @@
 import BaseLayout from "@layouts/BaseLayout.astro";
 import CompanyPreviewCard from "@components/ui/CompanyPreviewCard.astro";
 import { Icon } from "astro-icon/components";
-import { getTitle } from "utils/title";
 
 const links = [
   { label: "about", href: "/about" },
-  { label: "selected work", href: "/projects" },
-  { label: "writing", href: "/blog" },
+  { label: "projects", href: "/projects" },
+  { label: "blog", href: "/blog" },
   { label: "bookmarks", href: "/bookmarks" },
 ];
 
@@ -25,7 +24,7 @@ const wineAdore = {
 ---
 
 <BaseLayout
-  title={getTitle("Home")}
+  title="Bagus Merta"
   description="Bagus Merta is a product engineer in Bali building thoughtful mobile and web software."
 >
   <main class="min-h-screen bg-[#080808]">
@@ -35,7 +34,7 @@ const wineAdore = {
       </h1>
 
       <div class="max-w-[40rem] space-y-4 text-[15px] leading-7 text-[#d2d0c9] md:text-base">
-        <p class="m-0 text-inherit">I get things done</p>
+        <p class="m-0 text-inherit">I get things done.</p>
         <p class="relative m-0 text-inherit">
           Currently a senior mobile engineer at
           <a href={wineAdore.website.href} target="_blank" rel="noopener noreferrer" class="quiet-link company-trigger" aria-describedby="wine-preview">Wine Adore</a>,

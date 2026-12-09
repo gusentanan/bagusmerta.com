@@ -1,1 +1,1 @@
-export const getTitle = (topic: string) => `Bagus Merta | ${topic}`;
+export const getTitle = (topic: string) => `${topic} | Bagus Merta`;
