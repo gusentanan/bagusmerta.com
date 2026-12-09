@@ -25,16 +25,16 @@ const isoDate = (date: Date) => date.toISOString().slice(0, 10);
         description="Notes on software and life."
         image={{ src: "/images/new-web-assets/blog.jpg", alt: "A city street at night", width: 1600, height: 1184 }}
       />
-      <p class="mb-8 text-sm lowercase text-[#777f77]">{tag}</p>
+      <p class="mb-8 text-sm lowercase text-soft">{tag}</p>
       <ul class="content-list m-0 space-y-8 p-0">
         {posts.map(post => (
           <li class="list-none">
             <a class="content-list-link group block" href={getBlogPathName(post)}>
               <div class="flex items-baseline justify-between gap-4">
                 <h2 class="content-list-title m-0 text-base font-bold lowercase text-ink">{post.data.title}</h2>
-                <span class="content-list-meta shrink-0 text-xs text-[#777f77]">{isoDate(post.data.date)}</span>
+                <span class="content-list-meta shrink-0 text-xs text-soft">{isoDate(post.data.date)}</span>
               </div>
-              <p class="content-list-description mb-0 mt-1 text-sm lowercase leading-relaxed text-[#777f77]">{post.data.description}</p>
+              <p class="content-list-description mb-0 mt-1 text-sm lowercase leading-relaxed text-soft">{post.data.description}</p>
             </a>
           </li>
         ))}

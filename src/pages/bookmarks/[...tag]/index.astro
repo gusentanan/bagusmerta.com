@@ -33,7 +33,7 @@ const domain = (url: string) => {
         description="Saved reads and ideas."
         image={{ src: "/images/new-web-assets/bookmarks.jpg", alt: "An outdoor cafe at night", width: 1600, height: 1096 }}
       />
-      <p class="mb-8 text-sm lowercase text-[#777f77]">
+      <p class="mb-8 text-sm lowercase text-soft">
         {tag.replaceAll("-", " ")}
       </p>
       <ul class="m-0 space-y-8 p-0">
@@ -51,10 +51,10 @@ const domain = (url: string) => {
                     {bookmark.data.title}
                   </h2>
                 </div>
-                <p class="content-list-description two-line-clamp mb-0 mt-1 text-sm lowercase leading-relaxed text-[#777f77]">
+                <p class="content-list-description two-line-clamp mb-0 mt-1 text-sm lowercase leading-relaxed text-soft">
                   {bookmark.data.description}
                 </p>
-                <p class="content-list-meta mb-0 mt-1 text-xs lowercase text-[#555b55]">
+                <p class="content-list-meta mb-0 mt-1 text-xs lowercase text-faint">
                   {domain(bookmark.data.link)}
                 </p>
               </a>
