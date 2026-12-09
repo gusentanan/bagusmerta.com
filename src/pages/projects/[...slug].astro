@@ -3,20 +3,27 @@ import BaseLayout from "@layouts/BaseLayout.astro";
 import BackLink from "@components/ui/BackLink.astro";
 import AsciiFooter from "@components/ui/AsciiFooter.astro";
 import { Image } from "astro:assets";
-import { getCollection } from "astro:content";
+import EntryNav from "@components/ui/EntryNav.astro";
+import { getProjectCollection } from "utils/content";
+import { getProjectPathName } from "utils/url";
+import { getTitle } from "utils/title";
 import ArticleContent from "@components/ui/ArticleContent.astro";
 
 export async function getStaticPaths() {
-  const entries = await getCollection("project");
-  return entries.map(entry => ({ params: { slug: entry.slug }, props: { entry } }));
+  const entries = await getProjectCollection();
+  const toLink = (entry) => entry && { href: getProjectPathName(entry), title: entry.data.title };
+  return entries.map((entry, i) => ({
+    params: { slug: entry.slug },
+    props: { entry, newer: toLink(entries[i - 1]), older: toLink(entries[i + 1]) },
+  }));
 }
 
-const { entry } = Astro.props;
+const { entry, newer, older } = Astro.props;
 const { Content } = await entry.render();
 const status = entry.data.status.charAt(0).toUpperCase() + entry.data.status.slice(1);
 ---
 
-<BaseLayout title={`${entry.data.title} | Bagus Merta`} description={entry.data.description} banner={entry.data.image.src}>
+<BaseLayout title={getTitle(entry.data.title)} description={entry.data.description} banner={entry.data.image.src}>
   <main class="reading-shell min-h-screen pb-6 pt-16 md:pb-10 md:pt-10">
     <BackLink href="/projects" />
 
@@ -34,6 +41,7 @@ const status = entry.data.status.charAt(0).toUpperCase() + entry.data.status.sli
       <p><a href={entry.data.link} target="_blank" rel="noopener noreferrer">{entry.data.linkLabel} ↗</a></p>
       <Content />
     </ArticleContent>
+    <EntryNav newer={newer} older={older} label="More projects" />
   </main>
   <AsciiFooter />
 </BaseLayout>

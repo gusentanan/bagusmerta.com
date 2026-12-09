@@ -13,7 +13,8 @@ export default {
       colors: {
         ink: "#f1efe8",
         muted: "#aaa8a2",
-        faint: "#6e6d69",
+        soft: "#777f77",
+        faint: "#797873",
         line: "rgba(255, 255, 255, 0.12)",
       },
     },

@@ -1,0 +1,33 @@
+---
+interface Link {
+  href: string;
+  title: string;
+}
+
+interface Props {
+  newer?: Link;
+  older?: Link;
+  label?: string;
+}
+
+const { newer, older, label = "More posts" } = Astro.props;
+---
+
+<nav aria-label={label} class="mt-16 grid grid-cols-2 gap-6 border-t border-white/[0.12] pt-8">
+  <div>
+    {older && (
+      <a class="group block" href={older.href}>
+        <span class="block text-xs text-soft">← older</span>
+        <span class="mt-1 block text-sm font-bold lowercase text-ink transition-colors group-hover:text-white">{older.title}</span>
+      </a>
+    )}
+  </div>
+  <div class="text-right">
+    {newer && (
+      <a class="group block" href={newer.href}>
+        <span class="block text-xs text-soft">newer →</span>
+        <span class="mt-1 block text-sm font-bold lowercase text-ink transition-colors group-hover:text-white">{newer.title}</span>
+      </a>
+    )}
+  </div>
+</nav>
