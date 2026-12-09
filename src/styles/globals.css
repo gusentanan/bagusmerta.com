@@ -27,14 +27,6 @@
     src: url("/fonts/Garamond.woff2") format("woff2");
   }
 
-  @font-face {
-    font-family: "Garamond";
-    font-style: italic;
-    font-weight: 400;
-    font-display: swap;
-    src: url("/fonts/Garamond.woff2") format("woff2");
-  }
-
   * {
     box-sizing: border-box;
   }
@@ -338,6 +330,7 @@
   padding: 0.1rem 0.3rem;
   font-family: "DMMono", monospace;
   font-size: 0.875em;
+  font-weight: 400;
 }
 .prose code:not(pre code)::before,
 .prose code:not(pre code)::after {
