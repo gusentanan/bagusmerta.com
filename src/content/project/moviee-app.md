@@ -3,13 +3,14 @@ draft: false
 title: "Moviee"
 description: "Movie browsing platform built with modern Kotlin, emphasizing clean architecture. A teaching repo turned into a real app."
 image: "./images/moviee/Moviee.jpg"
-link: "https://github.com/gusentanan/moviee"
-linkLabel: "Source code"
+links:
+  - label: "Source code"
+    href: "https://github.com/gusentanan/moviee"
 tags: [kotlin, "clean arch"]
 createdDate: "2023-02-12"
 status: "live"
 meta: "Solo · Open source"
-role: "Solo · Open source"
+role: "Solo, open source"
 category: [mobile, "open source"]
 ---
 
@@ -23,7 +24,7 @@ The goal of this project is primarily self-learning. After completing a bootcamp
 
 Overall, I wanted to understand the practical benefits of these design patterns without any external pressure, deadlines, or constraints. This allows for continuous development and helps me see how these approaches help me as a developer.
 
-## Tech Stack
+## Tech stack
 
 I'm using **Kotlin** for Android development, with the help of various dependencies to enable the app's functionality. You can see the full dependencies used in this app from my Github Repository.
 
@@ -97,7 +98,7 @@ This app offers several features.
 </figure>
 
 <figure>
-<div class="article-gallery article-gallery--two">
+<div class="article-gallery article-gallery--four">
   <img
     alt="Moviee movie detail screen"
     loading="lazy"
@@ -157,5 +158,5 @@ This app offers several features.
 </figure>
 
 
-## Lesson Learned
+## Lesson learned
 I thoroughly enjoyed and learned a lot while developing this app. One thing I realized when trying to implement clean architecture is that it’s challenging to get it right in the first iteration. However, over time, as I added more features, it became much easier. This architecture ensures that each module and layer has its own responsibility and is loosely coupled from other modules. As a result, making changes to an existing feature or adding new ones is seamless, and the development velocity significantly improves.

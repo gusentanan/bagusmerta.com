@@ -10,8 +10,7 @@ const projectCollection = defineCollection({
 		image: image().refine((img) => img.width >= 100, {
 			message: "Cover image must be at least 100 pixels wide!"
 		  }),
-		link: z.string(),
-		linkLabel: z.string(),
+		links: z.array(z.object({ label: z.string(), href: z.string() })).min(1),
 		tags: z.array(z.string()),
 		createdDate: z.string().transform((string) => new Date(string)),
 		status: z.enum(['live', 'sunset', 'archived']).optional().default('archived'),

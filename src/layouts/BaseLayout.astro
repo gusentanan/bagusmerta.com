@@ -71,6 +71,7 @@ const resolvedImageWithDomain = new URL(banner, Astro.site).toString();
       src="https://cloud.umami.is/script.js"
       data-website-id="68cd4146-f928-4406-88f9-d0679c53e8b8"></script>
 
+    <link rel="alternate" type="application/rss+xml" title="Bagus Merta" href={new URL("rss.xml", Astro.site)} />
     <title>{title}</title>
 
     <ViewTransitions />

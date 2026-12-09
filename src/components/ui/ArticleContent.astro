@@ -50,11 +50,29 @@ import { ImageEnhancer } from "./ImageEnhancer";
     refreshCodeScrollCues();
   };
 
-  if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", enhanceCodeBlocks);
-  } else {
+  const addHeadingAnchors = () => {
+    document.querySelectorAll<HTMLElement>("[data-article-content] :is(h2, h3)[id]").forEach((heading) => {
+      if (heading.querySelector(".heading-anchor")) return;
+      const anchor = document.createElement("a");
+      anchor.className = "heading-anchor";
+      anchor.href = `#${heading.id}`;
+      anchor.textContent = "#";
+      anchor.setAttribute("aria-hidden", "true");
+      anchor.tabIndex = -1;
+      heading.append(anchor);
+    });
+  };
+
+  const enhanceArticle = () => {
     enhanceCodeBlocks();
+    addHeadingAnchors();
+  };
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", enhanceArticle);
+  } else {
+    enhanceArticle();
   }
-  document.addEventListener("astro:after-swap", enhanceCodeBlocks);
+  document.addEventListener("astro:after-swap", enhanceArticle);
   window.addEventListener("resize", refreshCodeScrollCues);
 </script>

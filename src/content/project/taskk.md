@@ -3,13 +3,14 @@ draft: false
 title: "Taskk"
 description: "To-do app for Android with task prioritization, categories, due dates, and notifications."
 image: "./images/taskk/Taskk.jpg"
-link: "https://github.com/gusentanan/taskk.git"
-linkLabel: "Source code"
+links:
+  - label: "Source code"
+    href: "https://github.com/gusentanan/taskk.git"
 tags: [kotlin, android]
 createdDate: "2023-04-14"
 status: "archived"
 meta: "Solo · Open source"
-role: "Solo · Open source"
+role: "Solo, open source"
 category: [mobile, "open source"]
 ---
 
@@ -21,7 +22,7 @@ Taskk is a simple to-do app for Android that covers the essentials: Create, Read
 
 I did this project out of frustration with using Notion on my Android device (no shade to Notion—it’s great). My phone just couldn’t handle it smoothly. So, I decided to build my own. I used Kotlin and Jetpack Compose, partly because I was eager to try out the new declarative UI approach in native Android. I originally learned Android development using the imperative XML-based method, which honestly felt pretty exhausting.
 
-## Tech Stack
+## Tech stack
 
 Taskk is an Android application built using Kotlin. I chose Kotlin because it's the native programming language for Android apps, which means better performance and compatibility on Android devices.
 
@@ -59,7 +60,7 @@ All in one to-do features
 <figcaption>Task list, task details, and settings in the Android app.</figcaption>
 </figure>
 
-## Lesson Learned
+## Lesson learned
 
 I learned a lot while building this app. Aside from switching from XML to Compose for building UI components, there wasn’t much that was entirely new to me—lol. But building UI with Compose is definitely faster than the old way, and there’s less context switching since it’s all written in Kotlin.
 
@@ -95,7 +96,7 @@ as you can see the code snippet above, by providing modifiers its allow the parr
 `IconLabelButton` to apply layout, styling, gesture modifiers (padding, background, clickable) without modifying the real composeable.
 That way, we can easily nest, compose and reuse the component for different context.
 
-### 2. Discipline in using Slotting pattern
+### 2. Discipline in using slotting pattern
 
 its detailed explained in [**Slot API Pattern**](https://developer.android.com/jetpack/compose/layouts/material#content-slots). Its implements the idea of a component having a single responsibility.
 
@@ -122,7 +123,7 @@ In the example above, the slot pattern works by exposing header and content as p
 
 This approach makes the component highly reusable. You can reuse the same card layout structure for many different use cases just by passing different composables into the slots.
 
-### But Don’t Overdo It
+### But don’t overdo it
 
 While the slot pattern is flexible, adding too many slots to a single component can make it hard to read, maintain, which usually lead to too many open-ended inputs that can cause the component’s behavior unclear.
 

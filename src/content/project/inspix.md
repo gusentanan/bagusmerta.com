@@ -3,8 +3,9 @@ draft: false
 title: "Inspix Technologies"
 description: "Helped governments and companies regulate face-mask compliance during the Covid period using computer vision."
 image: "./images/inspix/inspix.jpg"
-link: "https://github.com/Inspix-Technologies"
-linkLabel: "GitHub profile"
+links:
+  - label: "GitHub profile"
+    href: "https://github.com/Inspix-Technologies"
 tags: [react, cv]
 createdDate: "2021-08-16"
 status: "sunset"
@@ -28,7 +29,7 @@ Our goal at that time was to provide a solution for businesses and the governmen
 We were lucky to be spotlighted by the Ministry of Production Indonesia at that time, which brought significant visibility and attention to our project. It was a great recognition of all our efforts.
 ![Inspix team meeting with ministry representatives](./images/inspix/inspix-1.jpg)
 <p class="article-caption">Our team with ministry representatives in our office.</p>
-## Lesson Learned
+## Lesson learned
 ![Inspix team photograph](./images/inspix/inspix-4.jpg)
 <p class="article-caption">The Inspix team. I am at the top left in white.</p>
 
