@@ -368,6 +368,13 @@
   margin: 0;
   padding-top: 3rem;
 }
+.prose .code-block.is-single-line pre {
+  padding-top: 1.25rem;
+  padding-right: 5rem;
+}
+.prose .code-block.is-single-line.can-scroll::after {
+  top: 1px;
+}
 .code-copy {
   position: absolute;
   z-index: 1;
@@ -382,6 +389,10 @@
   font-size: 0.7rem;
   line-height: 1.4;
   cursor: pointer;
+}
+.code-block.is-single-line .code-copy {
+  top: 50%;
+  transform: translateY(-50%);
 }
 .code-copy:hover,
 .code-copy:focus-visible {

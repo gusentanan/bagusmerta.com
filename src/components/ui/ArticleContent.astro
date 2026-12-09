@@ -20,6 +20,7 @@ import { ImageEnhancer } from "./ImageEnhancer";
 
       const block = document.createElement("div");
       block.className = "code-block";
+      if (pre.querySelectorAll(".line").length === 1) block.classList.add("is-single-line");
       pre.before(block);
       block.append(pre);
 
