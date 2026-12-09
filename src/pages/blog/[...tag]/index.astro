@@ -16,7 +16,7 @@ const posts = await getBlogPostByTag(tag);
 const isoDate = (date: Date) => date.toISOString().slice(0, 10);
 ---
 
-<BaseLayout title={getTitle(`Writing: ${tag}`)} description={`Writing about ${tag} by Bagus Merta.`}>
+<BaseLayout title={getTitle(`Blog: ${tag}`)} description={`Writing about ${tag} by Bagus Merta.`}>
   <main class="min-h-screen bg-[#080808]">
     <BackLink href="/blog" />
     <div class="reference-shell pb-24 pt-24">
