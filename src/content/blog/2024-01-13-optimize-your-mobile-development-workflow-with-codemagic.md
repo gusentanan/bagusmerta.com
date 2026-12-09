@@ -17,7 +17,7 @@ Codemagic started as a Flutter-only service. It now also supports native Android
 
 > When I wrote this, the free tier gave you 500 build minutes per month on Codemagic's M1 Mac machines. Use them wisely.
 
-### Setting up a Codemagic account and GitHub repository
+## Setting up a Codemagic account and GitHub repository
 Sign up for Codemagic with the service that hosts your repository. I'm using GitHub in this post.
 
 After signing up, open the Codemagic dashboard and click "Add application". Choose the individual plan, paste the link to the GitHub repository you want to connect, and click "Finish: Add application".
@@ -38,7 +38,7 @@ Then go to your GitHub repository, open Settings > Webhooks, and add the Codemag
 
 Codemagic and GitHub are now connected.
 
-### Creating your `codemagic.yaml`
+## Creating your `codemagic.yaml`
 We'll start with the simplest setup that works and add to it step by step.
 
 First, define a workflow ID, a display name, the maximum build duration in minutes, and the machine to run on. Use hyphens to separate words in the ID.
@@ -156,7 +156,7 @@ workflows:
           - example@gmail.com
 ```
 
-### Start the builds
+## Start the builds
 You can start a build in two ways. Start it by hand from the Codemagic dashboard, or let the `triggering` rules in `codemagic.yaml` start it for you. With the config above, every push starts a build.
 
 If the build succeeds, you'll see the artifact in your app's build overview.
@@ -165,7 +165,7 @@ If the build succeeds, you'll see the artifact in your app's build overview.
 
 > You can also connect to the build machine over SSH or VNC, which helps a lot when you need to debug a failing build.
 
-### Integration with Discord
+## Integration with Discord
 Now the fun part. First, create a webhook in the Discord channel where you want notifications. Then add the webhook URL as an environment variable in your Codemagic app, inside a variable group.
 
 In your scripts, read the variable with a `$` in front of its name, like `$DISCORD_WEBHOOK_URL`. You also need to list the variable group under `environment` so the workflow can read it.
@@ -214,7 +214,7 @@ Push a change to your repository. When the build succeeds, you'll get a notifica
 
 ![Discord notification from Codemagic](./images/blog-3/img-content/dc-notify.jpg)
 
-### Conclusion
+## Conclusion
 You now have a workflow that builds your app on every push, on a machine that's the same for everyone on the team, and posts the result to Discord. Codemagic can also run your tests and publish builds to the Play Store and App Store. Those are good next steps.
 
 References.

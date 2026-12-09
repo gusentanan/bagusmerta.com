@@ -22,7 +22,7 @@ None of these messages help. You have to open each commit and read the diff to f
 
 Everyone writes commit messages in their own style, and there's no single right one. But a shared format makes history easier to read for the whole team. The one I use is Conventional Commits.
 
-### Conventional Commits
+## Conventional Commits
 Conventional Commits is a short set of rules for structuring commit messages. A message looks like this.
 
 ```text
@@ -59,7 +59,7 @@ Send a push notification to the user when a product purchase succeeds.
 Refs: #123
 ```
 
-### Types
+## Types
 The spec itself only defines `feat` and `fix`. The other types below are common conventions that many teams use.
 
 - `feat` adds a new feature.
@@ -74,7 +74,7 @@ The spec itself only defines `feat` and `fix`. The other types below are common 
 
 You can add your own types too. For example, a `codemagic` type for an empty commit that triggers a deployment, like `codemagic: trigger deployment`. Swap in whatever CI tool you use, and make sure the whole team agrees on the custom types.
 
-### Writing the description
+## Writing the description
 The description matters most. Say what the commit does, in the imperative mood and present tense. Write "add product card", not "added product card". I also start the description with a lowercase letter and leave off the final period. The spec doesn't require either, but most teams follow both.
 
 References.

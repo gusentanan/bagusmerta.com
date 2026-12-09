@@ -13,11 +13,11 @@ When a team moves fast, messy code slips in. Ignore it, and it piles up into tec
 
 The Flutter team publishes the `flutter_lints` package, a recommended set of lint rules for Flutter apps. The Dart analyzer checks your code against those rules, and you can run it yourself with `flutter analyze`. The catch is remembering to run it before every commit. In this post I'll set up a pre-commit hook that runs it for you.
 
-### Prerequisites
+## Prerequisites
 1. A Flutter project.
 2. Homebrew on macOS, or Python's `pip` on other platforms, to install pre-commit.
 
-### Installation
+## Installation
 Install pre-commit with Homebrew or pip. The [pre-commit website](https://pre-commit.com) lists other options.
 ```bash
 brew install pre-commit  # macOS
@@ -84,7 +84,7 @@ analyzer:
 ```
 > The Flutter repository has a much longer `analysis_options.yaml` if you want more rules to borrow.
 
-### Trigger the pre-commit linter hooks
+## Trigger the pre-commit linter hooks
 
 Now make a change in your project, for example inside `lib`, and commit it.
 ```bash
@@ -96,5 +96,5 @@ The hooks run before git creates the commit. If everything passes, each hook sho
 If `flutter analyze` finds a problem, the commit stops, and the output shows which code breaks which rule. If `dart format` changes any files, the commit also stops. Fix the issues, stage your changes again, and commit.
 ![Terminal output from the Flutter pre-commit linter](./images/blog-4/img-content/result.png)
 
-### Conclusion
+## Conclusion
 Now nobody on the team has to remember to format and analyze before committing. Unformatted code and lint errors don't get committed unless someone skips the hooks on purpose with `git commit --no-verify`.

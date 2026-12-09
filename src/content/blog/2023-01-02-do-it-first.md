@@ -22,7 +22,7 @@ Want to write code? Open your editor. Often that's enough to get going.
 
 Each first step is so small that your brain doesn't bother to fight it. Once you're moving, keeping going is much easier than starting.
 
-### It sounds a bit crazy
+## It sounds a bit crazy
 
 The same goes for what you tell yourself. Decide what you want. Write it down. Then tell yourself "I've got this" before you have any proof that you do.
 

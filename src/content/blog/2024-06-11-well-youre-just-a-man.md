@@ -23,13 +23,13 @@ Behind him stood a slave with only one job. Whenever he felt on top of the world
 
 [You're just a man.](https://www.youtube.com/watch?v=SLP2RwDhOfg)
 
-### It humbles me
+## It humbles me
 
 When I achieve something big, I sometimes start to feel better than other people.
 
 Then life reminds me that anything can be taken away in an instant.
 
-### The wheel keeps turning
+## The wheel keeps turning
 
 Sometimes you're up, and sometimes you're down. You can't control which way the wind blows.
 
