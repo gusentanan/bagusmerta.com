@@ -28,9 +28,9 @@ const projects = await getProjectCollection();
               </span>
               <div class="min-w-0">
                 <h2 class="content-list-title m-0 text-base font-bold lowercase text-ink">{project.data.title}</h2>
-                <p class="content-list-description mb-0 mt-1 text-sm lowercase leading-relaxed text-soft">{project.data.description}</p>
+                <p class="content-list-description two-line-clamp mb-0 mt-1 text-sm lowercase leading-relaxed text-soft">{project.data.description}</p>
               </div>
-              <span class="content-list-meta pt-0.5 text-right text-xs text-soft">{project.data.createdDate.getFullYear()}</span>
+              <span class="content-list-meta pt-0.5 text-right text-xs text-muted">{project.data.createdDate.getFullYear()}</span>
             </a>
           </li>
         ))}

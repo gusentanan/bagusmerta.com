@@ -1,37 +1,27 @@
 ---
 interface Props {
-  headings: { slug: string; text: string }[];
+  headings: { depth: number; slug: string; text: string }[];
 }
 
-const { headings } = Astro.props;
+const headings = Astro.props.headings.filter((h) => h.depth === 2 || h.depth === 3);
+const sectionCount = headings.filter((h) => h.depth === 2).length;
 ---
 
-{headings.length >= 4 && (
-  <>
-    <details class="mb-10 text-sm text-soft xl:hidden">
-      <summary class="cursor-pointer select-none lowercase transition-colors hover:text-ink">contents</summary>
-      <nav aria-label="Table of contents" class="mt-3">
-        <ul class="m-0 list-none space-y-2 p-0">
-          {headings.map(({ slug, text }) => (
-            <li><a class="toc-link transition-colors hover:text-ink" href={`#${slug}`}>{text}</a></li>
-          ))}
-        </ul>
-      </nav>
-    </details>
-
-    <aside class="absolute inset-y-0 right-[calc(100%+3rem)] hidden w-48 xl:block">
-      <div class="sticky top-24">
-        <p class="mb-3 text-xs lowercase text-soft">contents</p>
-        <nav aria-label="Table of contents">
-          <ul class="m-0 list-none space-y-2 p-0 text-sm text-soft">
-            {headings.map(({ slug, text }) => (
-              <li><a class="toc-link transition-colors hover:text-ink" href={`#${slug}`}>{text}</a></li>
-            ))}
-          </ul>
-        </nav>
-      </div>
-    </aside>
-  </>
+{sectionCount >= 4 && (
+  <aside class="absolute inset-y-0 right-[calc(100%+2.5rem)] hidden w-60 xl:block">
+    <nav
+      aria-label="Table of contents"
+      class="sticky top-24 max-h-[calc(100vh-8rem)] overflow-y-auto rounded-2xl border border-white/[0.12] px-5 py-5"
+    >
+      <ul class="m-0 list-none space-y-3 p-0 text-sm leading-snug text-soft">
+        {headings.map(({ depth, slug, text }) => (
+          <li class:list={[depth === 3 && "pl-4"]}>
+            <a class="toc-link block transition-colors hover:text-ink" href={`#${slug}`}>{text}</a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+  </aside>
 )}
 
 <script>
@@ -39,14 +29,14 @@ const { headings } = Astro.props;
 
   const trackCurrentSection = () => {
     observer?.disconnect();
-    const headings = [...document.querySelectorAll<HTMLElement>("[data-article-content] h2[id]")];
+    const headings = [...document.querySelectorAll<HTMLElement>("[data-article-content] :is(h2, h3)[id]")];
     const links = document.querySelectorAll<HTMLAnchorElement>(".toc-link");
     if (!headings.length || !links.length) return;
 
     const update = () => {
-      const current = headings.filter((h) => h.getBoundingClientRect().top <= 120).pop();
+      const current = headings.filter((h) => h.getBoundingClientRect().top <= 120).pop() ?? headings[0];
       links.forEach((link) => {
-        if (current && link.hash === `#${current.id}`) link.setAttribute("aria-current", "true");
+        if (link.hash === `#${current.id}`) link.setAttribute("aria-current", "true");
         else link.removeAttribute("aria-current");
       });
     };

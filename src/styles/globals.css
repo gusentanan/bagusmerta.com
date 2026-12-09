@@ -233,9 +233,7 @@
     color: #fff;
   }
 
-  .content-list-link:hover .content-list-meta,
   .content-list-link:hover .content-list-description,
-  .content-list-link:focus-visible .content-list-meta,
   .content-list-link:focus-visible .content-list-description {
     color: #a5aaa5;
   }

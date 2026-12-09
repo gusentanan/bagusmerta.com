@@ -21,7 +21,6 @@ export async function getStaticPaths() {
 
 const { entry, newer, older } = Astro.props;
 const { Content, headings } = await entry.render();
-const tocEntries = headings.filter((h) => h.depth === 2);
 const status = entry.data.status.charAt(0).toUpperCase() + entry.data.status.slice(1);
 ---
 
@@ -45,7 +44,7 @@ const status = entry.data.status.charAt(0).toUpperCase() + entry.data.status.sli
     </header>
 
     <div class="relative">
-      <TableOfContents headings={tocEntries} />
+      <TableOfContents headings={headings} />
       <ArticleContent>
         <Image src={entry.data.image} width={1200} height={630} alt={entry.data.title} loading="eager" class="w-full" />
         <Content />
